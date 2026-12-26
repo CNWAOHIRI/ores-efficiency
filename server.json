@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.CNWAOHIRI/ores-efficiency",
+  "title": "Ores Tech Developer Suite",
+  "version": "0.1.0",
+  "description": "Audit agent costs, diagnose retries, inspect CI failures and select tests with 10 local tools.",
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/CNWAOHIRI/ores-efficiency"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/CNWAOHIRI/ores-efficiency/releases/download/v0.1.0/ores-efficiency.mcpb",
+      "fileSha256": "1805dfb5df87178151026d9baab7875bf11ee7700c6262e9efa78ede569b1cb4",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

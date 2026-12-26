@@ -1,0 +1,190 @@
+[
+  {
+    "name": "cost_audit",
+    "arguments": {
+      "rates": {
+        "input": 3,
+        "cached": 0.3,
+        "write": 3.75,
+        "output": 15
+      },
+      "tasks": [
+        {
+          "id": "0",
+          "success": true,
+          "extraUSD": 0.01,
+          "calls": [
+            {
+              "input": 1000,
+              "cached": 1000,
+              "write": 1000,
+              "output": 1000
+            }
+          ]
+        },
+        {
+          "id": "1",
+          "success": false,
+          "extraUSD": 0.01,
+          "calls": [
+            {
+              "input": 1000,
+              "cached": 1000,
+              "write": 1000,
+              "output": 1000
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "run_guard",
+    "arguments": {
+      "events": [
+        {
+          "action": "test",
+          "state": "v1",
+          "result": "error",
+          "failed": true
+        },
+        {
+          "action": "test",
+          "state": "v1",
+          "result": "error",
+          "failed": true
+        },
+        {
+          "action": "test",
+          "state": "v1",
+          "result": "error",
+          "failed": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "failure_trace",
+    "arguments": {
+      "log": "Exit clean\nTypeError: a\nTypeError: a"
+    }
+  },
+  {
+    "name": "task_verify",
+    "arguments": {
+      "required": [
+        "ci"
+      ],
+      "revision": "x",
+      "evidence": [
+        {
+          "id": "ci",
+          "revision": "x",
+          "ref": "run/3",
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "test_select",
+    "arguments": {
+      "graph": {
+        "a": [],
+        "b": [
+          "a"
+        ],
+        "c": []
+      },
+      "changed": [
+        "a"
+      ],
+      "tests": {
+        "one": [
+          "a"
+        ],
+        "two": [
+          "b"
+        ],
+        "three": [
+          "c"
+        ]
+      },
+      "release": false
+    }
+  },
+  {
+    "name": "impact_scope",
+    "arguments": {
+      "graph": {
+        "a": [],
+        "b": [
+          "a"
+        ],
+        "c": []
+      },
+      "changed": [
+        "a"
+      ]
+    }
+  },
+  {
+    "name": "cache_audit",
+    "arguments": {
+      "requests": [
+        {
+          "input": 100,
+          "cached": 0,
+          "prefixId": "a"
+        },
+        {
+          "input": 100,
+          "cached": 50,
+          "prefixId": "a"
+        }
+      ]
+    }
+  },
+  {
+    "name": "execution_memory",
+    "arguments": {
+      "previous": {
+        "a": "v1"
+      },
+      "current": {
+        "a": "v1",
+        "b": "v2"
+      },
+      "hasBaseline": true
+    }
+  },
+  {
+    "name": "context_select",
+    "arguments": {
+      "items": [
+        {
+          "id": "a",
+          "required": true,
+          "tokens": 50,
+          "score": 1
+        }
+      ],
+      "budget": 10
+    }
+  },
+  {
+    "name": "route_optimize",
+    "arguments": {
+      "models": [
+        {
+          "id": "a",
+          "cost": 0.01,
+          "success": 0.5,
+          "retryCost": 0.1,
+          "retrySuccess": 1
+        }
+      ],
+      "minSuccess": 0.9
+    }
+  }
+]

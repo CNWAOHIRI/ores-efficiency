@@ -1,0 +1,62 @@
+{
+  "manifest_version": "0.3",
+  "name": "ores-efficiency",
+  "display_name": "Ores Tech Developer Suite",
+  "version": "0.1.0",
+  "description": "Audit agent costs, diagnose retries, inspect CI failures and select tests with 10 local tools.",
+  "author": {
+    "name": "Ores Tech"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server.mjs"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "cost_audit",
+      "description": "rates in USD per million for disjoint input,cached,write,output. Tasks contain id,success,extraUSD,calls with those four counts."
+    },
+    {
+      "name": "run_guard",
+      "description": "Advise on consecutive failures. Each event needs action,state,result strings and failed boolean."
+    },
+    {
+      "name": "failure_trace",
+      "description": "Locate common error markers and group exact repeated log lines. No root cause inference."
+    },
+    {
+      "name": "task_verify",
+      "description": "Match required IDs to evidence with id, revision, ref and pass boolean. Caller verifies evidence authenticity."
+    },
+    {
+      "name": "test_select",
+      "description": "Map graph modules to dependencies and test names to covered modules. Release always selects full suite."
+    },
+    {
+      "name": "impact_scope",
+      "description": "Reverse dependency closure. Graph maps all modules to their dependencies."
+    },
+    {
+      "name": "cache_audit",
+      "description": "Supply chronological requests with prefixId, total input and cached token counts."
+    },
+    {
+      "name": "execution_memory",
+      "description": "Compare caller-maintained ID to version maps. Set hasBaseline false after context loss."
+    },
+    {
+      "name": "context_select",
+      "description": "Greedy selection by score per token. Items need id, tokens, score and required boolean."
+    },
+    {
+      "name": "route_optimize",
+      "description": "Compare expected USD per success. Supply id,cost,success,retryCost,retrySuccess conditional on first failure."
+    }
+  ]
+}
